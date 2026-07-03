@@ -189,6 +189,23 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
 }
 
+/* ===== Theme toggle ===== */
+const root = document.documentElement;
+const themeToggle = $("#themeToggle");
+// Apply a saved preference; if none, CSS follows the OS setting.
+const savedTheme = localStorage.getItem("elixir_theme");
+if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+
+function currentTheme() {
+  if (root.dataset.theme) return root.dataset.theme;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+themeToggle.addEventListener("click", () => {
+  const next = currentTheme() === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  localStorage.setItem("elixir_theme", next);
+});
+
 /* ===== Mobile menu ===== */
 const nav = $("#nav");
 const menuToggle = $("#menuToggle");
