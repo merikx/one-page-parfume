@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ÉLIXIR — авторська нішева парфумерія ручної роботи. Унікальні аромати, створені незалежним парфумером." />
+  <meta name="theme-color" content="#0e0b12" />
+  <title>ÉLIXIR — Авторська парфумерія</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%AF%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="ÉLIXIR — на головну">
+        <span class="brand-mark">É</span>
+        <span class="brand-name">ÉLIXIR</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основна навігація">
+        <a href="#collection" class="nav-link">Колекція</a>
+        <a href="#about" class="nav-link">Про бренд</a>
+        <a href="#process" class="nav-link">Як ми створюємо</a>
+        <a href="#contact" class="nav-link">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Відкрити кошик">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">Авторська нішева парфумерія</p>
+        <h1 class="hero-title">Аромати,<br />написані<br /><em>вручну</em></h1>
+        <p class="hero-sub">
+          Малі тиражі, натуральні абсолюти й характер у кожному флаконі.
+          Кожен парфум — самостійна історія, створена незалежним майстром.
+        </p>
+        <div class="hero-cta">
+          <a href="#collection" class="btn btn-primary">Дивитися колекцію</a>
+          <a href="#process" class="btn btn-ghost">Як ми створюємо</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>12</strong><span>авторських композицій</span></li>
+          <li><strong>100%</strong><span>ручна робота</span></li>
+          <li><strong>48 год</strong><span>доставка по Україні</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Колекція</p>
+          <h2 class="section-title">Обрані аромати</h2>
+          <p class="section-lead">Оберіть свій характер — від димного уду до прохолодного інжиру з росою.</p>
+        </div>
+
+        <div class="filters" id="filters" role="tablist" aria-label="Фільтр за родиною аромату">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Усі</button>
+          <button class="chip" data-filter="woody" role="tab" aria-selected="false">Деревні</button>
+          <button class="chip" data-filter="floral" role="tab" aria-selected="false">Квіткові</button>
+          <button class="chip" data-filter="oriental" role="tab" aria-selected="false">Східні</button>
+          <button class="chip" data-filter="fresh" role="tab" aria-selected="false">Свіжі</button>
+        </div>
+
+        <div class="grid products" id="products"><!-- injected by JS --></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about-inner">
+        <div class="about-media" aria-hidden="true">
+          <div class="about-bottle"></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Про бренд</p>
+          <h2 class="section-title">Парфумерія як<br />авторське висловлювання</h2>
+          <p>
+            ÉLIXIR — незалежна майстерня одного парфумера. Тут немає маркетингових
+            комітетів і тисячних партій: лише сировина найвищого класу, час і точність руки.
+          </p>
+          <p>
+            Ми працюємо невеликими тиражами й не женемося за трендами. Наші аромати
+            витримуються тижнями, а формули шліфуються роками — щоб кожен флакон
+            звучав саме так, як задумано.
+          </p>
+          <ul class="about-list">
+            <li>Натуральні абсолюти й ефірні олії</li>
+            <li>Висока концентрація — parfum 20–30%</li>
+            <li>Розлив вручну, номерні партії</li>
+            <li>Без тваринних інгредієнтів, cruelty-free</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Як ми створюємо</p>
+          <h2 class="section-title">Шлях одного аромату</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Ідея</h3>
+            <p>Кожна композиція починається зі спогаду, місця чи настрою, який хочеться втримати.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Добір сировини</h3>
+            <p>Добираємо натуральні абсолюти й рідкісні молекули, тестуючи десятки варіантів кожної ноти.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Витримка</h3>
+            <p>Готова формула визріває в темному склі від чотирьох тижнів — так розкривається характер.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3>Розлив</h3>
+            <p>Розливаємо вручну невеликими партіями й нумеруємо кожен флакон.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section contact" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow">Контакти</p>
+          <h2 class="section-title">Залишайтеся на зв'язку</h2>
+          <p>Підберемо аромат саме для вас, відповімо на питання про доставку та склад. Пишіть — відповідаємо впродовж дня.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:hello@elixir-parfume.com.ua">hello@elixir-parfume.com.ua</a></li>
+            <li><a href="tel:+380990000000">+38 099 000-00-00</a></li>
+            <li>Київ, за записом</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Ім'я</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Як до вас звертатися" />
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="message">Повідомлення</label>
+            <textarea id="message" name="message" rows="3" placeholder="Розкажіть, який аромат шукаєте"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Надіслати заявку</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark">É</span>
+        <span class="brand-name">ÉLIXIR</span>
+      </div>
+      <p class="footer-note">© <span id="year"></span> ÉLIXIR. Авторська парфумерія ручної роботи.</p>
+      <div class="socials" aria-label="Ми в соцмережах">
+        <a href="#" aria-label="Telegram">Telegram</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Кошик" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Кошик</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Закрити кошик">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody"><!-- injected --></div>
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Разом</span>
+        <strong id="cartTotal">0 ₴</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
