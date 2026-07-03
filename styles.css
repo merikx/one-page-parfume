@@ -190,7 +190,23 @@ em { font-style: italic; color: var(--accent-text); }
 .nav-link:hover { color: var(--text); }
 .nav-link:hover::after { transform: scaleX(1); }
 
-.header-actions { display: flex; align-items: center; gap: 0.6rem; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+.lang-switch { display: inline-flex; align-items: center; gap: 0.25rem; }
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.25rem;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active { color: var(--accent-text); font-weight: 500; }
+.lang-sep { color: var(--line); font-size: 0.72rem; user-select: none; }
 .cart-btn {
   position: relative;
   background: none;
