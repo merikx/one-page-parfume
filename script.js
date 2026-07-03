@@ -1,16 +1,16 @@
 /* ===== Product data ===== */
 const PRODUCTS = [
-  { id: "noir",   name: "Nuit Noir",     family: "oriental", notes: "Уд · чёрная слива · ладан",        vol: "50 мл · parfum",  price: 8900,  tag: "Бестселлер", c1: "#3a2b3f", c2: "#1c1420" },
-  { id: "figue",  name: "Figue Verte",   family: "fresh",    notes: "Инжир · роса · зелёные листья",     vol: "50 мл · parfum",  price: 7400,  tag: "Новинка",    c1: "#3f4a35", c2: "#1d2416" },
-  { id: "rose",   name: "Rose Cendrée",  family: "floral",   notes: "Дамасская роза · пачули · дым",     vol: "50 мл · parfum",  price: 9600,  tag: "",           c1: "#4a2f38", c2: "#24141a" },
-  { id: "santal", name: "Santal Brûlé",  family: "woody",    notes: "Сандал · кашемир · крем",           vol: "50 мл · parfum",  price: 8200,  tag: "",           c1: "#463526", c2: "#231a12" },
-  { id: "ambre",  name: "Ambre Solaire", family: "oriental", notes: "Амбра · ваниль · бензоин",          vol: "50 мл · parfum",  price: 8700,  tag: "",           c1: "#4d3a1f", c2: "#241a0d" },
-  { id: "cedre",  name: "Cèdre Bleu",    family: "woody",    notes: "Кедр · ветивер · холодный мускус",  vol: "50 мл · parfum",  price: 7900,  tag: "",           c1: "#2c3a44", c2: "#141d23" },
-  { id: "neroli", name: "Néroli Blanc",  family: "floral",   notes: "Нероли · апельсиновый цвет · мёд",  vol: "50 мл · parfum",  price: 8300,  tag: "",           c1: "#4a4230", c2: "#241f14" },
-  { id: "marin",  name: "Sel Marin",     family: "fresh",    notes: "Морская соль · бергамот · мох",     vol: "50 мл · parfum",  price: 7100,  tag: "",           c1: "#26404a", c2: "#122026" },
+  { id: "noir",   name: "Nuit Noir",     family: "oriental", notes: "Уд · чорна слива · ладан",           vol: "50 мл · parfum",  price: 8900,  tag: "Бестселер", c1: "#3a2b3f", c2: "#1c1420" },
+  { id: "figue",  name: "Figue Verte",   family: "fresh",    notes: "Інжир · роса · зелене листя",         vol: "50 мл · parfum",  price: 7400,  tag: "Новинка",   c1: "#3f4a35", c2: "#1d2416" },
+  { id: "rose",   name: "Rose Cendrée",  family: "floral",   notes: "Дамаська троянда · пачулі · дим",     vol: "50 мл · parfum",  price: 9600,  tag: "",          c1: "#4a2f38", c2: "#24141a" },
+  { id: "santal", name: "Santal Brûlé",  family: "woody",    notes: "Сандал · кашемір · крем",             vol: "50 мл · parfum",  price: 8200,  tag: "",          c1: "#463526", c2: "#231a12" },
+  { id: "ambre",  name: "Ambre Solaire", family: "oriental", notes: "Амбра · ваніль · бензоїн",            vol: "50 мл · parfum",  price: 8700,  tag: "",          c1: "#4d3a1f", c2: "#241a0d" },
+  { id: "cedre",  name: "Cèdre Bleu",    family: "woody",    notes: "Кедр · ветивер · холодний мускус",    vol: "50 мл · parfum",  price: 7900,  tag: "",          c1: "#2c3a44", c2: "#141d23" },
+  { id: "neroli", name: "Néroli Blanc",  family: "floral",   notes: "Неролі · квіти апельсина · мед",      vol: "50 мл · parfum",  price: 8300,  tag: "",          c1: "#4a4230", c2: "#241f14" },
+  { id: "marin",  name: "Sel Marin",     family: "fresh",    notes: "Морська сіль · бергамот · мох",       vol: "50 мл · parfum",  price: 7100,  tag: "",          c1: "#26404a", c2: "#122026" },
 ];
 
-const RUB = (n) => n.toLocaleString("ru-RU") + " ₽";
+const UAH = (n) => n.toLocaleString("uk-UA") + " ₴";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -36,8 +36,8 @@ function renderProducts(filter = "all") {
         <p class="card-notes">${p.notes}</p>
         <span class="card-vol">${p.vol}</span>
         <div class="card-foot">
-          <span class="card-price">${RUB(p.price)}</span>
-          <button class="add-btn" data-add="${p.id}">В корзину</button>
+          <span class="card-price">${UAH(p.price)}</span>
+          <button class="add-btn" data-add="${p.id}">У кошик</button>
         </div>
       </div>
     </article>`
@@ -84,7 +84,7 @@ function addToCart(id) {
   updateCart();
   saveCart();
   const p = PRODUCTS.find((x) => x.id === id);
-  showToast(`«${p.name}» добавлен в корзину`);
+  showToast(`«${p.name}» додано в кошик`);
 }
 
 function updateCart() {
@@ -93,8 +93,8 @@ function updateCart() {
   cartCountEl.classList.toggle("show", count > 0);
 
   if (cart.size === 0) {
-    cartBodyEl.innerHTML = `<p class="cart-empty">Корзина пуста.<br />Выберите аромат из коллекции.</p>`;
-    cartTotalEl.textContent = RUB(0);
+    cartBodyEl.innerHTML = `<p class="cart-empty">Кошик порожній.<br />Оберіть аромат із колекції.</p>`;
+    cartTotalEl.textContent = UAH(0);
     return;
   }
 
@@ -110,19 +110,19 @@ function updateCart() {
           <div class="cart-item-name">${p.name}</div>
           <div class="cart-item-meta">${p.vol}</div>
           <div class="qty">
-            <button data-dec="${id}" aria-label="Уменьшить">−</button>
+            <button data-dec="${id}" aria-label="Зменшити">−</button>
             <span>${qty}</span>
-            <button data-inc="${id}" aria-label="Увеличить">+</button>
+            <button data-inc="${id}" aria-label="Збільшити">+</button>
           </div>
         </div>
         <div>
-          <div class="cart-item-price">${RUB(p.price * qty)}</div>
-          <button class="cart-remove" data-rm="${id}">Убрать</button>
+          <div class="cart-item-price">${UAH(p.price * qty)}</div>
+          <button class="cart-remove" data-rm="${id}">Прибрати</button>
         </div>
       </div>`;
     })
     .join("");
-  cartTotalEl.textContent = RUB(total);
+  cartTotalEl.textContent = UAH(total);
 }
 
 document.addEventListener("click", (e) => {
@@ -130,10 +130,10 @@ document.addEventListener("click", (e) => {
   if (add) {
     addToCart(add.dataset.add);
     add.classList.add("added");
-    add.textContent = "Добавлено ✓";
+    add.textContent = "Додано ✓";
     setTimeout(() => {
       add.classList.remove("added");
-      add.textContent = "В корзину";
+      add.textContent = "У кошик";
     }, 1200);
     return;
   }
@@ -173,10 +173,10 @@ $("#cartClose").addEventListener("click", closeCart);
 overlay.addEventListener("click", closeCart);
 
 $("#checkoutBtn").addEventListener("click", () => {
-  if (cart.size === 0) { showToast("Корзина пуста"); return; }
+  if (cart.size === 0) { showToast("Кошик порожній"); return; }
   cart.clear(); updateCart(); saveCart();
   closeCart();
-  showToast("Спасибо! Мы свяжемся с вами для оформления.");
+  showToast("Дякуємо! Ми зв'яжемося з вами для оформлення.");
 });
 
 /* ===== Toast ===== */
@@ -234,11 +234,11 @@ form.addEventListener("submit", (e) => {
   const email = $("#email").value.trim();
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!name || !emailOk) {
-    note.textContent = "Укажите имя и корректный e-mail.";
+    note.textContent = "Вкажіть ім'я та коректний e-mail.";
     note.className = "form-note err";
     return;
   }
-  note.textContent = "Заявка отправлена! Мы напишем вам в течение дня.";
+  note.textContent = "Заявку надіслано! Ми напишемо вам упродовж дня.";
   note.className = "form-note ok";
   form.reset();
 });
