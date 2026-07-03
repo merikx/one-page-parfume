@@ -1,0 +1,218 @@
+/* ===== ÉLIXIR design system — component styles =====
+   Import this one file to get the full look; it pulls in the tokens. */
+@import "./tokens.css";
+
+.elx-root,
+.elx-surface-page {
+  background: var(--elx-bg);
+  color: var(--elx-text);
+  font-family: var(--elx-sans);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ===== Typography primitives ===== */
+.elx-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--elx-accent-text);
+  font-weight: 400;
+  margin: 0;
+}
+.elx-title {
+  font-family: var(--elx-serif);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--elx-text);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+}
+.elx-title em { font-style: italic; color: var(--elx-accent-text); }
+
+/* ===== Button ===== */
+.elx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95em 1.8em;
+  border-radius: var(--elx-radius-pill);
+  font-family: var(--elx-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--elx-ease), background 0.25s, color 0.25s, border-color 0.25s;
+}
+.elx-btn:active { transform: scale(0.97); }
+.elx-btn--primary {
+  background: linear-gradient(135deg, var(--elx-gold-soft), var(--elx-gold));
+  color: var(--elx-accent-ink);
+  font-weight: 500;
+}
+.elx-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(201, 168, 106, 0.6); }
+.elx-btn--ghost { border-color: var(--elx-line); color: var(--elx-text); background: none; }
+.elx-btn--ghost:hover { border-color: var(--elx-gold); color: var(--elx-accent-text); }
+.elx-btn--block { width: 100%; }
+
+/* ===== Chip (filter) ===== */
+.elx-chip {
+  padding: 0.6em 1.3em;
+  border-radius: var(--elx-radius-pill);
+  border: 1px solid var(--elx-line);
+  background: transparent;
+  color: var(--elx-muted);
+  font-family: var(--elx-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.25s var(--elx-ease);
+}
+.elx-chip:hover { color: var(--elx-text); border-color: var(--elx-gold); }
+.elx-chip.is-active {
+  background: var(--elx-gold);
+  border-color: var(--elx-gold);
+  color: var(--elx-accent-ink);
+  font-weight: 500;
+}
+
+/* ===== Tag / badge ===== */
+.elx-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35em 0.8em;
+  border-radius: var(--elx-radius-pill);
+  background: var(--elx-chip-scrim);
+  border: 1px solid var(--elx-line);
+  color: var(--elx-accent-text);
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Stat ===== */
+.elx-stat { display: flex; flex-direction: column; }
+.elx-stat__value { font-family: var(--elx-serif); font-size: 2rem; color: var(--elx-accent-text); }
+.elx-stat__label { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--elx-muted); text-transform: uppercase; }
+
+/* ===== Field (label + input) ===== */
+.elx-field { display: grid; gap: 0.4rem; }
+.elx-field__label { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--elx-muted); text-transform: uppercase; }
+.elx-field__control {
+  width: 100%;
+  padding: 0.85em 1em;
+  background: var(--elx-bg);
+  border: 1px solid var(--elx-line);
+  border-radius: var(--elx-radius-sm);
+  color: var(--elx-text);
+  font-family: var(--elx-sans);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.elx-field__control::placeholder { color: color-mix(in srgb, var(--elx-muted) 70%, transparent); }
+.elx-field__control:focus {
+  outline: none;
+  border-color: var(--elx-gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+}
+textarea.elx-field__control { resize: vertical; min-height: 84px; }
+
+/* ===== Bottle (decorative flacon) ===== */
+.elx-bottle {
+  border-radius: 8px 8px 14px 14px;
+  position: relative;
+  box-shadow: inset 0 -12px 30px rgba(0, 0, 0, 0.35), 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+}
+.elx-bottle::before {
+  content: "";
+  position: absolute;
+  top: -14%; left: 50%;
+  transform: translateX(-50%);
+  width: 34%; height: 16%;
+  background: #2a2233;
+  border-radius: 3px;
+}
+.elx-bottle::after {
+  content: "";
+  position: absolute;
+  inset: 18% 16% auto 16%;
+  height: 30%;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+/* ===== Product card ===== */
+.elx-card {
+  background: linear-gradient(180deg, var(--elx-surface), var(--elx-bg-soft));
+  border: 1px solid var(--elx-line);
+  border-radius: var(--elx-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--elx-ease), border-color 0.3s, box-shadow 0.35s;
+}
+.elx-card:hover { transform: translateY(-6px); border-color: rgba(201, 168, 106, 0.5); box-shadow: var(--elx-shadow); }
+.elx-card__visual {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.elx-card__visual .elx-bottle { width: 34%; height: 62%; transition: transform 0.5s var(--elx-ease); }
+.elx-card:hover .elx-bottle { transform: translateY(-4px) rotate(-2deg); }
+.elx-card__tag { position: absolute; top: 12px; left: 12px; }
+.elx-card__body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.elx-card__name { font-family: var(--elx-serif); font-weight: 500; font-size: 1.5rem; margin: 0; color: var(--elx-text); }
+.elx-card__notes { font-size: 0.82rem; color: var(--elx-muted); letter-spacing: 0.02em; margin: 0; }
+.elx-card__vol { font-size: 0.78rem; color: var(--elx-accent-text); letter-spacing: 0.08em; text-transform: uppercase; }
+.elx-card__foot { margin-top: auto; padding-top: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.elx-card__price { font-family: var(--elx-serif); font-size: 1.5rem; color: var(--elx-text); }
+.elx-card__add {
+  border: 1px solid var(--elx-gold);
+  background: transparent;
+  color: var(--elx-accent-text);
+  padding: 0.6em 1.15em;
+  border-radius: var(--elx-radius-pill);
+  font-family: var(--elx-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s var(--elx-ease);
+}
+.elx-card__add:hover { background: var(--elx-gold); color: var(--elx-accent-ink); }
+
+/* ===== Icon button (theme toggle) ===== */
+.elx-icon-btn {
+  background: none;
+  border: none;
+  color: var(--elx-text);
+  padding: 0.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.elx-icon-btn:hover { color: var(--elx-accent-text); }
+.elx-icon-btn svg { width: 20px; height: 20px; }
+
+/* ===== Language switch ===== */
+.elx-lang-switch { display: inline-flex; align-items: center; gap: 0.25rem; }
+.elx-lang-btn {
+  background: none;
+  border: none;
+  color: var(--elx-muted);
+  font-family: var(--elx-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.elx-lang-btn:hover { color: var(--elx-text); }
+.elx-lang-btn.is-active { color: var(--elx-accent-text); font-weight: 500; }
+.elx-lang-sep { color: var(--elx-line); font-size: 0.72rem; user-select: none; }

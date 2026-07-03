@@ -1,0 +1,85 @@
+/* ===== ÉLIXIR design tokens =====
+   Dark is the default ground; light is applied via OS preference or an
+   explicit [data-theme] on the root element (the theme toggle stamps it). */
+:root {
+  /* Neutrals */
+  --elx-bg: #0e0b12;
+  --elx-bg-soft: #16121c;
+  --elx-surface: #1d1826;
+  --elx-surface-2: #241d30;
+  --elx-line: rgba(255, 255, 255, 0.09);
+  --elx-text: #f3eef7;
+  --elx-muted: #b1a7bd;
+
+  /* Brand gold — bright on both themes; always paired with --elx-accent-ink */
+  --elx-gold: #c9a86a;
+  --elx-gold-soft: #e4cd9c;
+  --elx-accent-ink: #241a08;
+  /* Gold used as text — adapts per theme so it stays legible on either ground */
+  --elx-accent-text: #e4cd9c;
+  --elx-rose: #c98a8a;
+
+  /* Chrome / scrims */
+  --elx-header-bg: rgba(14, 11, 18, 0.82);
+  --elx-nav-bg: rgba(14, 11, 18, 0.97);
+  --elx-chip-scrim: rgba(14, 11, 18, 0.6);
+  --elx-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+
+  /* Radii */
+  --elx-radius: 18px;
+  --elx-radius-sm: 12px;
+  --elx-radius-pill: 999px;
+
+  /* Spacing scale */
+  --elx-space-1: 0.4rem;
+  --elx-space-2: 0.6rem;
+  --elx-space-3: 0.9rem;
+  --elx-space-4: 1.3rem;
+  --elx-space-5: 1.6rem;
+  --elx-space-6: 2.4rem;
+
+  /* Type */
+  --elx-serif: "Cormorant Garamond", Georgia, serif;
+  --elx-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --elx-ease: cubic-bezier(0.4, 0.14, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+/* Light palette — warm ivory ground, deep bronze accent text */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --elx-bg: #f7f2ea;
+    --elx-bg-soft: #efe7db;
+    --elx-surface: #fffdfa;
+    --elx-surface-2: #f2ebe0;
+    --elx-line: rgba(58, 42, 20, 0.14);
+    --elx-text: #2a2018;
+    --elx-muted: #6f6153;
+    --elx-accent-text: #8a6428;
+    --elx-rose: #a85f5f;
+    --elx-header-bg: rgba(247, 242, 234, 0.82);
+    --elx-nav-bg: rgba(247, 242, 234, 0.97);
+    --elx-chip-scrim: rgba(255, 253, 250, 0.72);
+    --elx-shadow: 0 24px 50px -24px rgba(58, 42, 20, 0.28);
+    color-scheme: light;
+  }
+}
+/* Explicit toggle wins over the OS preference, in both directions */
+:root[data-theme="light"] {
+  --elx-bg: #f7f2ea;
+  --elx-bg-soft: #efe7db;
+  --elx-surface: #fffdfa;
+  --elx-surface-2: #f2ebe0;
+  --elx-line: rgba(58, 42, 20, 0.14);
+  --elx-text: #2a2018;
+  --elx-muted: #6f6153;
+  --elx-accent-text: #8a6428;
+  --elx-rose: #a85f5f;
+  --elx-header-bg: rgba(247, 242, 234, 0.82);
+  --elx-nav-bg: rgba(247, 242, 234, 0.97);
+  --elx-chip-scrim: rgba(255, 253, 250, 0.72);
+  --elx-shadow: 0 24px 50px -24px rgba(58, 42, 20, 0.28);
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
