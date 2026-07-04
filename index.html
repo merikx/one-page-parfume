@@ -63,6 +63,9 @@
     <!-- Hero -->
     <section class="hero" id="hero">
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <div class="container hero-inner">
         <p class="eyebrow" data-i18n="hero_eyebrow">Авторська нішева парфумерія</p>
         <h1 class="hero-title" data-i18n-html="hero_title">Аромати,<br />написані<br /><em>вручну</em></h1>
@@ -80,7 +83,15 @@
           <li><strong data-i18n="stat3_val">48 год</strong><span data-i18n="stat3_label">доставка по Україні</span></li>
         </ul>
       </div>
+      <a href="#collection" class="scroll-hint" aria-hidden="true" tabindex="-1">
+        <span class="scroll-hint-wheel"></span>
+      </a>
     </section>
+
+    <!-- Scent marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"><!-- injected by JS --></div>
+    </div>
 
     <!-- Collection -->
     <section class="section" id="collection">

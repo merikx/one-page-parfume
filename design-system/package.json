@@ -1,6 +1,6 @@
 {
   "name": "@elixir/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ÉLIXIR design system — React components and tokens reverse-engineered from the author-perfume storefront.",
   "license": "MIT",
   "type": "module",

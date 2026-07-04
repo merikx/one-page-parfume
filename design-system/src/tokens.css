@@ -41,7 +41,17 @@
   /* Type */
   --elx-serif: "Cormorant Garamond", Georgia, serif;
   --elx-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Motion — one easing curve, three speeds */
   --elx-ease: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --elx-dur-fast: 0.25s;
+  --elx-dur-base: 0.4s;
+  --elx-dur-slow: 0.7s;
+
+  /* Composites */
+  --elx-gold-grad: linear-gradient(135deg, var(--elx-gold-soft), var(--elx-gold));
+  --elx-shadow-gold: 0 12px 30px -10px rgba(201, 168, 106, 0.6);
+  --elx-focus-ring: 0 0 0 3px rgba(201, 168, 106, 0.18);
 
   color-scheme: dark;
 }

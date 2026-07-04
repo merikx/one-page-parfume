@@ -164,6 +164,38 @@ function renderProducts(filter = currentFilter) {
   $$(".card", productsEl).forEach((c, i) => setTimeout(() => c.classList.add("in"), 60 * i));
 }
 
+/* ===== Scent marquee (decorative, perfume names are language-neutral) ===== */
+const marqueeTrack = $("#marqueeTrack");
+if (marqueeTrack) {
+  const seq = PRODUCTS.map(
+    (p) => `<span class="marquee-name">${p.name}</span><span class="marquee-dot">✦</span>`
+  ).join("");
+  // Two identical halves so translateX(-50%) loops seamlessly
+  marqueeTrack.innerHTML = seq + seq;
+}
+
+/* ===== 3D tilt on product cards (fine pointers only) ===== */
+const canTilt = !reducedMotion && window.matchMedia("(pointer: fine)").matches;
+if (canTilt) {
+  const MAX_TILT = 5;
+  productsEl.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || !card.classList.contains("in")) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transition = "border-color 0.3s, box-shadow 0.35s";
+    card.style.transform =
+      `perspective(900px) translateY(-6px) rotateX(${(-py * MAX_TILT).toFixed(2)}deg) rotateY(${(px * MAX_TILT).toFixed(2)}deg)`;
+  });
+  productsEl.addEventListener("pointerout", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || card.contains(e.relatedTarget)) return;
+    card.style.transition = "";
+    card.style.transform = "";
+  });
+}
+
 /* ===== Filters ===== */
 $("#filters").addEventListener("click", (e) => {
   const chip = e.target.closest(".chip");
@@ -275,6 +307,10 @@ const overlay = $("#drawerOverlay");
 
 function openCart() {
   overlay.hidden = false;
+  if (!reducedMotion) {
+    cartBodyEl.classList.add("cascade");
+    setTimeout(() => cartBodyEl.classList.remove("cascade"), 900);
+  }
   requestAnimationFrame(() => {
     overlay.classList.add("show");
     drawer.classList.add("open");
@@ -375,11 +411,17 @@ $$(".nav-link").forEach((a) =>
 const header = $("#siteHeader");
 const progressEl = $("#scrollProgress");
 const backTopEl = $("#backTop");
+const heroInner = $(".hero-inner");
 const onScroll = () => {
   header.classList.toggle("scrolled", window.scrollY > 20);
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progressEl.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
   backTopEl.classList.toggle("show", window.scrollY > 600);
+  // Hero content drifts down and fades as you scroll past it
+  if (!reducedMotion && window.scrollY < window.innerHeight) {
+    heroInner.style.transform = `translateY(${(window.scrollY * 0.16).toFixed(1)}px)`;
+    heroInner.style.opacity = Math.max(1 - window.scrollY / (window.innerHeight * 0.85), 0).toFixed(3);
+  }
 };
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
