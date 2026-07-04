@@ -1,6 +1,7 @@
 /* ===== Helpers ===== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== i18n dictionary ===== */
 const I18N = {
@@ -10,7 +11,7 @@ const I18N = {
     nav_collection: "Колекція", nav_about: "Про бренд", nav_process: "Як ми створюємо", nav_contact: "Контакти",
     aria_lang: "Мова", aria_theme: "Перемкнути тему", title_theme: "Світла / темна тема",
     aria_cart: "Відкрити кошик", aria_menu: "Відкрити меню", aria_filter: "Фільтр за родиною аромату",
-    aria_cart_close: "Закрити кошик", aria_socials: "Ми в соцмережах",
+    aria_cart_close: "Закрити кошик", aria_socials: "Ми в соцмережах", aria_top: "Догори",
     hero_eyebrow: "Авторська нішева парфумерія",
     hero_title: "Аромати,<br />написані<br /><em>вручну</em>",
     hero_sub: "Малі тиражі, натуральні абсолюти й характер у кожному флаконі. Кожен парфум — самостійна історія, створена незалежним майстром.",
@@ -58,7 +59,7 @@ const I18N = {
     nav_collection: "Collection", nav_about: "About", nav_process: "How we craft", nav_contact: "Contacts",
     aria_lang: "Language", aria_theme: "Toggle theme", title_theme: "Light / dark theme",
     aria_cart: "Open cart", aria_menu: "Open menu", aria_filter: "Filter by scent family",
-    aria_cart_close: "Close cart", aria_socials: "Find us on social media",
+    aria_cart_close: "Close cart", aria_socials: "Find us on social media", aria_top: "Back to top",
     hero_eyebrow: "Author niche perfumery",
     hero_title: "Scents<br />written<br /><em>by hand</em>",
     hero_sub: "Small batches, natural absolutes and character in every bottle. Each perfume is a story of its own, created by an independent master.",
@@ -191,10 +192,16 @@ function loadCart() {
   } catch (_) {}
 }
 
+const cartBtnEl = $("#cartBtn");
 function addToCart(id) {
   cart.set(id, (cart.get(id) || 0) + 1);
   updateCart();
   saveCart();
+  if (!reducedMotion) {
+    cartBtnEl.classList.remove("bump");
+    void cartBtnEl.offsetWidth; // restart the animation
+    cartBtnEl.classList.add("bump");
+  }
   const p = PRODUCTS.find((x) => x.id === id);
   showToast(t("toast_add").replace("%s", p.name));
 }
@@ -336,8 +343,14 @@ function currentTheme() {
   if (root.dataset.theme) return root.dataset.theme;
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
+let themeAnimTimer;
 themeToggle.addEventListener("click", () => {
   const next = currentTheme() === "light" ? "dark" : "light";
+  if (!reducedMotion) {
+    root.classList.add("theme-anim");
+    clearTimeout(themeAnimTimer);
+    themeAnimTimer = setTimeout(() => root.classList.remove("theme-anim"), 450);
+  }
   root.dataset.theme = next;
   localStorage.setItem("elixir_theme", next);
 });
@@ -358,25 +371,80 @@ $$(".nav-link").forEach((a) =>
   })
 );
 
-/* ===== Header scroll state ===== */
+/* ===== Header scroll state, progress bar & back-to-top ===== */
 const header = $("#siteHeader");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+const progressEl = $("#scrollProgress");
+const backTopEl = $("#backTop");
+const onScroll = () => {
+  header.classList.toggle("scrolled", window.scrollY > 20);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressEl.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  backTopEl.classList.toggle("show", window.scrollY > 600);
+};
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+backTopEl.addEventListener("click", () =>
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })
+);
+
+/* ===== Scrollspy — highlight the nav link of the section in view ===== */
+const spy = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      $$(".nav-link").forEach((a) =>
+        a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id)
+      );
+    });
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+["hero", "collection", "about", "process", "contact"].forEach((id) => {
+  const s = document.getElementById(id);
+  if (s) spy.observe(s);
+});
 
 /* ===== Reveal on scroll ===== */
 $$(".section-head, .about-copy, .about-media, .step, .contact-form, .contact-copy").forEach((el) =>
   el.classList.add("reveal")
 );
+/* Steps cascade in one after another */
+$$(".step").forEach((el, i) => (el.style.transitionDelay = `${i * 110}ms`));
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+        // Drop the stagger delay once revealed so hover transitions stay snappy
+        if (en.target.style.transitionDelay)
+          setTimeout(() => (en.target.style.transitionDelay = ""), 1000);
+      }
     });
   },
   { threshold: 0.15 }
 );
 $$(".reveal").forEach((el) => io.observe(el));
+
+/* ===== Hero stats count-up ===== */
+function animateStats() {
+  if (reducedMotion) return;
+  $$(".hero-stats strong").forEach((el) => {
+    const m = el.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    const target = +m[1];
+    const suffix = m[2];
+    const dur = 1300;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
 
 /* ===== Contact form ===== */
 const form = $("#contactForm");
@@ -400,3 +468,4 @@ form.addEventListener("submit", (e) => {
 $("#year").textContent = new Date().getFullYear();
 loadCart();
 applyLang(lang); // sets all text, renders products, updates cart
+setTimeout(animateStats, 750); // start counting as the stats fade in

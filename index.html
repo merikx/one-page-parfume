@@ -13,6 +13,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%AF%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -225,6 +227,12 @@
       <button class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="cart_checkout">Оформити замовлення</button>
     </div>
   </aside>
+
+  <button class="back-top" id="backTop" data-i18n-aria="aria_top" aria-label="Догори">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
