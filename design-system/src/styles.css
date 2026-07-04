@@ -46,12 +46,26 @@
   transition: transform 0.25s var(--elx-ease), background 0.25s, color 0.25s, border-color 0.25s;
 }
 .elx-btn:active { transform: scale(0.97); }
+.elx-btn:focus-visible { outline: 2px solid var(--elx-gold); outline-offset: 2px; }
 .elx-btn--primary {
-  background: linear-gradient(135deg, var(--elx-gold-soft), var(--elx-gold));
+  position: relative;
+  overflow: hidden;
+  background: var(--elx-gold-grad);
   color: var(--elx-accent-ink);
   font-weight: 500;
 }
-.elx-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(201, 168, 106, 0.6); }
+/* Sheen sweep across the gold gradient on hover */
+.elx-btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform var(--elx-dur-slow) var(--elx-ease);
+  pointer-events: none;
+}
+.elx-btn--primary:hover::before { transform: translateX(130%); }
+.elx-btn--primary:hover { transform: translateY(-2px); box-shadow: var(--elx-shadow-gold); }
 .elx-btn--ghost { border-color: var(--elx-line); color: var(--elx-text); background: none; }
 .elx-btn--ghost:hover { border-color: var(--elx-gold); color: var(--elx-accent-text); }
 .elx-btn--block { width: 100%; }
@@ -160,6 +174,17 @@ textarea.elx-field__control { resize: vertical; min-height: 84px; }
   place-items: center;
   overflow: hidden;
 }
+/* Glass-like light sweep across the visual on hover */
+.elx-card__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.09) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.8s var(--elx-ease);
+  pointer-events: none;
+}
+.elx-card:hover .elx-card__visual::after { transform: translateX(130%); }
 .elx-card__visual .elx-bottle { width: 34%; height: 62%; transition: transform 0.5s var(--elx-ease); }
 .elx-card:hover .elx-bottle { transform: translateY(-4px) rotate(-2deg); }
 .elx-card__tag { position: absolute; top: 12px; left: 12px; }
@@ -198,6 +223,75 @@ textarea.elx-field__control { resize: vertical; min-height: 84px; }
 }
 .elx-icon-btn:hover { color: var(--elx-accent-text); }
 .elx-icon-btn svg { width: 20px; height: 20px; }
+
+/* ===== Step badge (circled serif number) ===== */
+.elx-badge-num {
+  display: inline-grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border: 1px solid rgba(201, 168, 106, 0.45);
+  border-radius: 50%;
+  font-family: var(--elx-serif);
+  font-size: 1.3rem;
+  color: var(--elx-accent-text);
+  transition: background var(--elx-dur-fast), color var(--elx-dur-fast), transform var(--elx-dur-fast) var(--elx-ease);
+}
+.elx-badge-num:hover,
+*:hover > .elx-badge-num {
+  background: var(--elx-gold);
+  color: var(--elx-accent-ink);
+  transform: rotate(-8deg);
+}
+
+/* ===== Marquee (infinite scrolling strip) ===== */
+.elx-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--elx-line);
+  padding-block: 0.9rem;
+  background: var(--elx-bg-soft);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.elx-marquee__track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2.6rem;
+  white-space: nowrap;
+  will-change: transform;
+  animation: elx-marquee var(--elx-marquee-duration, 36s) linear infinite;
+}
+.elx-marquee:hover .elx-marquee__track { animation-play-state: paused; }
+.elx-marquee__item {
+  font-family: var(--elx-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--elx-muted);
+}
+.elx-marquee__sep { color: var(--elx-accent-text); font-size: 0.8rem; }
+@keyframes elx-marquee { to { transform: translateX(-50%); } }
+
+/* ===== Motion utilities ===== */
+@keyframes elx-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+/* One-shot entrance; stagger with --elx-delay on the element */
+.elx-anim-fade-up { animation: elx-fade-up 0.8s var(--elx-ease) both var(--elx-delay, 0s); }
+/* Scroll-reveal pair — <Reveal> (or your own observer) flips is-in */
+.elx-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--elx-dur-slow) var(--elx-ease) var(--elx-delay, 0s),
+    transform var(--elx-dur-slow) var(--elx-ease) var(--elx-delay, 0s);
+}
+.elx-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .elx-anim-fade-up, .elx-marquee__track { animation: none; }
+  .elx-reveal { opacity: 1; transform: none; transition: none; }
+  .elx-btn--primary::before, .elx-card__visual::after { display: none; }
+}
 
 /* ===== Language switch ===== */
 .elx-lang-switch { display: inline-flex; align-items: center; gap: 0.25rem; }

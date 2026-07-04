@@ -51,7 +51,27 @@ classes in app code.
 Token families: neutrals (`--elx-bg`, `--elx-surface`, `--elx-text`, `--elx-muted`,
 `--elx-line`), brand gold (`--elx-gold`, `--elx-gold-soft`, `--elx-accent-text`,
 `--elx-accent-ink`), radii (`--elx-radius`, `--elx-radius-sm`, `--elx-radius-pill`),
-spacing (`--elx-space-1…6`), and type (`--elx-serif`, `--elx-sans`).
+spacing (`--elx-space-1…6`), type (`--elx-serif`, `--elx-sans`), motion
+(`--elx-ease`, `--elx-dur-fast|base|slow`), and composites (`--elx-gold-grad`,
+`--elx-shadow-gold`, `--elx-focus-ring`).
+
+## Motion
+
+The system ships one easing curve (`--elx-ease`) at three speeds
+(`--elx-dur-fast` 0.25s, `--elx-dur-base` 0.4s, `--elx-dur-slow` 0.7s) — every
+animated surface uses these, so the whole UI moves as one material. Built-in
+micro-interactions: gold sheen sweep on primary buttons, glass-light sweep on
+`ProductCard` visuals, and the tilt-and-fill hover on `StepBadge`.
+
+For entrances there are two idioms:
+
+- `.elx-anim-fade-up` — one-shot CSS entrance on mount; stagger siblings by
+  setting `--elx-delay` (e.g. `style={{ "--elx-delay": "120ms" }}`).
+- `<Reveal delay={120}>…</Reveal>` — fade-up the first time the element scrolls
+  into view (IntersectionObserver under the hood).
+
+All motion collapses to plain visibility under `prefers-reduced-motion: reduce` —
+no per-usage guards needed.
 
 ## Components
 
@@ -67,6 +87,9 @@ spacing (`--elx-space-1…6`), and type (`--elx-serif`, `--elx-sans`).
 | `ProductCard` | Catalogue tile (composes `Bottle` + `Tag`) |
 | `ThemeToggle` | Controlled light/dark icon button |
 | `LangSwitch` | Compact inline language switcher |
+| `StepBadge` | Circled serif number for process steps (gold fill + tilt on hover) |
+| `Marquee` | Infinite scrolling strip of serif items, pauses on hover, `duration` prop |
+| `Reveal` | Fade-up-on-scroll wrapper with optional `delay` for staggering |
 
 Fonts (Cormorant Garamond + Jost) are referenced by the tokens but not bundled — load them
 in your host app, or the system falls back to Georgia / system sans.

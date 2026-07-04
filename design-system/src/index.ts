@@ -29,3 +29,12 @@ export type { ThemeToggleProps, Theme } from "./components/ThemeToggle";
 
 export { LangSwitch } from "./components/LangSwitch";
 export type { LangSwitchProps, LangOption } from "./components/LangSwitch";
+
+export { StepBadge } from "./components/StepBadge";
+export type { StepBadgeProps } from "./components/StepBadge";
+
+export { Marquee } from "./components/Marquee";
+export type { MarqueeProps } from "./components/Marquee";
+
+export { Reveal } from "./components/Reveal";
+export type { RevealProps } from "./components/Reveal";

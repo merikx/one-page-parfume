@@ -355,6 +355,61 @@ em { font-style: italic; color: var(--accent-text); }
   pointer-events: none;
 }
 
+/* Tiny gold specks drifting up through the hero */
+.hero-particles { position: absolute; inset: 0; pointer-events: none; }
+.hero-particles span {
+  position: absolute;
+  bottom: -3%;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  opacity: 0;
+  animation: rise 11s linear infinite;
+}
+.hero-particles span:nth-child(1) { left: 12%; animation-delay: 0s;   animation-duration: 12s; }
+.hero-particles span:nth-child(2) { left: 26%; animation-delay: 2.4s; width: 3px; height: 3px; }
+.hero-particles span:nth-child(3) { left: 41%; animation-delay: 5s;   animation-duration: 14s; }
+.hero-particles span:nth-child(4) { left: 58%; animation-delay: 1.2s; width: 5px; height: 5px; }
+.hero-particles span:nth-child(5) { left: 71%; animation-delay: 6.5s; }
+.hero-particles span:nth-child(6) { left: 84%; animation-delay: 3.6s; width: 3px; height: 3px; animation-duration: 13s; }
+.hero-particles span:nth-child(7) { left: 93%; animation-delay: 8s;   animation-duration: 10s; }
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  12% { opacity: 0.55; }
+  60% { opacity: 0.35; }
+  100% { transform: translateY(-92vh) translateX(24px); opacity: 0; }
+}
+
+/* Mouse-shaped scroll indicator at the bottom of the hero */
+.scroll-hint {
+  position: absolute;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 26px; height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: grid;
+  justify-content: center;
+  padding-top: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) both 1.6s;
+  transition: border-color 0.25s;
+}
+.scroll-hint:hover { border-color: var(--gold); }
+.scroll-hint-wheel {
+  width: 3px; height: 8px;
+  border-radius: 999px;
+  background: var(--accent-text);
+  animation: wheel 1.8s var(--ease) infinite 2.4s;
+}
+@keyframes wheel {
+  0%, 20% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(12px); opacity: 0; }
+  61% { transform: translateY(0); opacity: 0; }
+  100% { opacity: 1; }
+}
+
 .hero-inner { position: relative; z-index: 2; padding-block: clamp(40px, 8vw, 80px); }
 /* Staggered entrance on first paint */
 .hero .eyebrow { animation: fadeUp 0.8s var(--ease) both 0.1s; }
@@ -402,6 +457,35 @@ em { font-style: italic; color: var(--accent-text); }
 .hero-stats li { display: flex; flex-direction: column; }
 .hero-stats strong { font-family: var(--serif); font-size: 2rem; color: var(--accent-text); }
 .hero-stats span { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+
+/* ===== Scent marquee ===== */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 0.9rem;
+  background: var(--bg-soft);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2.6rem;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.marquee-track:hover .marquee-name:hover { color: var(--accent-text); }
+.marquee-dot { color: var(--accent-text); font-size: 0.8rem; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ===== Filters ===== */
 .filters {
@@ -540,6 +624,7 @@ em { font-style: italic; color: var(--accent-text); }
   align-items: center;
 }
 .about-media {
+  position: relative;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   border: 1px solid var(--line);
@@ -550,6 +635,18 @@ em { font-style: italic; color: var(--accent-text); }
   place-items: center;
   overflow: hidden;
 }
+/* Slowly rotating dashed halo behind the flacon */
+.about-media::after {
+  content: "";
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(201, 168, 106, 0.4);
+  border-radius: 50%;
+  animation: spin 40s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.about-bottle { z-index: 1; }
 .about-bottle {
   width: 32%;
   height: 58%;
@@ -670,8 +767,26 @@ em { font-style: italic; color: var(--accent-text); }
 }
 .footer-note { color: var(--muted); font-size: 0.85rem; margin: 0; }
 .socials { display: flex; gap: 1.2rem; }
-.socials a { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.05em; }
+.socials a {
+  position: relative;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.socials a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
 .socials a:hover { color: var(--accent-text); }
+.socials a:hover::after { transform: scaleX(1); }
 
 /* ===== Cart drawer ===== */
 .drawer-overlay {
@@ -712,6 +827,13 @@ em { font-style: italic; color: var(--accent-text); }
 }
 .icon-btn:hover { color: var(--text); }
 .cart-body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; display: grid; gap: 1rem; align-content: start; }
+/* Items cascade in while the drawer slides open (class added briefly by JS) */
+.cart-body.cascade .cart-item { animation: fadeUp 0.45s var(--ease) both; }
+.cart-body.cascade .cart-item:nth-child(2) { animation-delay: 70ms; }
+.cart-body.cascade .cart-item:nth-child(3) { animation-delay: 140ms; }
+.cart-body.cascade .cart-item:nth-child(4) { animation-delay: 210ms; }
+.cart-body.cascade .cart-item:nth-child(5) { animation-delay: 280ms; }
+.cart-body.cascade .cart-item:nth-child(n+6) { animation-delay: 350ms; }
 .cart-empty { color: var(--muted); text-align: center; padding: 3rem 1rem; }
 .cart-item { display: grid; grid-template-columns: 48px 1fr auto; gap: 0.9rem; align-items: center; }
 .cart-thumb { width: 48px; height: 60px; border-radius: 8px; }
@@ -823,4 +945,6 @@ em { font-style: italic; color: var(--accent-text); }
   .reveal, .card { opacity: 1 !important; transform: none !important; transition: none; }
   .btn-primary::before, .card-visual::after { display: none; }
   .back-top { transition: opacity 0.2s; transform: none; }
+  .hero-particles, .scroll-hint { display: none; }
+  .marquee-track { animation: none; }
 }
